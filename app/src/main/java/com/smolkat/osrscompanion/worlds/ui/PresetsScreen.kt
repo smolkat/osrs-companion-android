@@ -11,7 +11,6 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.Toast
-import com.smolkat.osrscompanion.R
 import com.smolkat.osrscompanion.worlds.core.WorldFilter
 import com.smolkat.osrscompanion.worlds.core.WorldFormat
 import com.smolkat.osrscompanion.worlds.core.WorldRow
