@@ -1,0 +1,3 @@
+-keep class com.smolkat.osrscompanion.MainActivity { *; }
+-dontwarn org.jetbrains.annotations.**
+-dontwarn kotlin.**

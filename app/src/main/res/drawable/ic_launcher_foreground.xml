@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer compass/shield crest -->
+    <path
+        android:fillColor="#F5B841"
+        android:pathData="M54,23 L78,32 L78,56 C78,70 67,80 54,86 C41,80 30,70 30,56 L30,32 Z" />
+    <!-- Inner dark shield cutout -->
+    <path
+        android:fillColor="#121826"
+        android:pathData="M54,29 L72,36 L72,55 C72,66 64,74 54,79 C44,74 36,66 36,55 L36,36 Z" />
+    <!-- 4-point companion star / compass needle -->
+    <path
+        android:fillColor="#34D399"
+        android:pathData="M54,37 L58.5,49.5 L71,54 L58.5,58.5 L54,71 L49.5,58.5 L37,54 L49.5,49.5 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,48 A6,6 0 1,1 53.99,48 Z" />
+</vector>
