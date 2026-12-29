@@ -21,7 +21,7 @@ import android.widget.LinearLayout
 import android.widget.ListView
 import android.widget.ProgressBar
 import android.widget.TextView
-import com.smolkat.osrscompanion.worlds.R
+import com.smolkat.osrscompanion.R
 import com.smolkat.osrscompanion.worlds.core.MembershipFilter
 import com.smolkat.osrscompanion.worlds.core.PingStatus
 import com.smolkat.osrscompanion.worlds.core.SortColumn

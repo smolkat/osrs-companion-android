@@ -276,7 +276,7 @@ class MainActivity : Activity() {
             skillCtrl.refreshLivePrices()
         }
         if (worldRepo.worlds.isEmpty() || System.currentTimeMillis() - worldRepo.lastFetchedAtMs > 5L * 60L * 1000L) {
-            worldRepo.refreshWorlds(triggerAutoPing = worldRepo.settings.autoPingOnLaunch)
+            worldRepo.refreshWorlds(triggerAutoPing = worldRepo.settings.autoPingOnRefresh)
         }
     }
 
@@ -307,7 +307,7 @@ class MainActivity : Activity() {
         when {
             showingBossDetail -> closeBossDetail()
             activeTab == Tab.SKILLS && skillSubTab == 0 && skillsScreen.closePlanner() -> {
-                skillsScreen.render(SkThemeUi.resolve(this, skillCtrl.settings.themeMode, skillCtrl.settings.accent))
+                skillsScreen.render(SkThemeUi.resolve(this, skillCtrl.settings.themeMode, skillCtrl.settings.accentPalette))
             }
             activeTab != Tab.SKILLS -> switchTab(Tab.SKILLS)
             else -> @Suppress("DEPRECATION") super.onBackPressed()
@@ -358,8 +358,8 @@ class MainActivity : Activity() {
     private fun syncThemesFromBoss(mode: BdTheme, accent: BdAccent) {
         val skTheme = SkTheme.entries.firstOrNull { it.name == mode.name } ?: SkTheme.DARK
         val skAccent = SkAccent.entries.firstOrNull { it.name == accent.name } ?: SkAccent.GOLD
-        if (skillCtrl.settings.themeMode != skTheme || skillCtrl.settings.accent != skAccent) {
-            skillCtrl.updateSettings { it.copy(themeMode = skTheme, accent = skAccent) }
+        if (skillCtrl.settings.themeMode != skTheme || skillCtrl.settings.accentPalette != skAccent) {
+            skillCtrl.updateSettings { it.copy(themeMode = skTheme, accentPalette = skAccent) }
         }
         val wdTheme = WdTheme.entries.firstOrNull { it.name == mode.name } ?: WdTheme.DARK
         val wdAccent = when (accent) {
@@ -484,7 +484,7 @@ class MainActivity : Activity() {
     }
 
     private fun renderActiveTab(force: Boolean = false) {
-        val skPal = SkThemeUi.resolve(this, skillCtrl.settings.themeMode, skillCtrl.settings.accent)
+        val skPal = SkThemeUi.resolve(this, skillCtrl.settings.themeMode, skillCtrl.settings.accentPalette)
         contentHost.removeAllViews()
         when (activeTab) {
             Tab.SKILLS -> {
